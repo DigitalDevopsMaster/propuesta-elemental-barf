@@ -1,0 +1,290 @@
+---
+/* MAQUETA del sitio de Elemental BARF con tienda (Plan 2) y suscripción (Plan 3). Textos y precios del sitio actual. */
+import Base from "../../layouts/Base.astro";
+import Banda from "../../componentes/Banda.astro";
+import Logo from "../../componentes/Logo.astro";
+import Icono from "../../componentes/Icono.astro";
+import { NEGOCIO, PROTEINAS, RESENAS, PORCENTAJES, wa } from "../../datos/negocio";
+import "../../estilos/maqueta.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const ZONAS = ["Vista Alegre", "García Ginerés", "Montebello", "Altabrisa", "Francisco de Montejo", "Caucel", "Las Américas", "Temozón Norte"];
+const FAQ = [
+  ["¿Qué es BARF?", "Alimento crudo y natural: carne, frutas y verduras, lo más parecido a lo que comerían por instinto. Sin harinas, sin cereales ni trigo, sin colorantes ni saborizantes artificiales."],
+  ["¿Cómo cambio de croquetas a BARF?", "Poco a poco, en unos días, mezclando cada vez más BARF. Te decimos cómo por WhatsApp según la edad de tu mascota."],
+  ["¿Cuánto le doy?", "Adultos, entre el 2 % y el 3 % de su peso al día según su actividad; cachorros, del 10 % al 3 % según sus meses; gatos, el 5 %. Usa la calculadora y confírmalo con tu veterinario."],
+  ["¿Cómo lo guardo?", "Congelado. Pasa al refrigerador la porción del día siguiente para que se descongele, y sírvelo crudo."],
+  ["¿Es para gatos?", "Sí: BARF gato es una fórmula propia con hueso carnoso, carne magra y vísceras."],
+  ["¿Hasta dónde entregan?", "En Mérida. Elige tu colonia en el pedido para ver el costo y los horarios."],
+];
+---
+<Base titulo="Elemental BARF · Alimento BARF en Mérida para perros y gatos (maqueta)" descripcion="Maqueta: alimento BARF natural para perros y gatos en Mérida, con pedido en línea y suscripción.">
+  <Fragment slot="arriba">
+    <Banda />
+    <header class="cab">
+      <div class="contenedor cab__fila">
+        <a class="cab__marca" href={`${base}maqueta/`}><Logo tam={46} /><span>ELEMENTAL<br />BARF</span></a>
+        <nav aria-label="Principal"><a href="#menu">Menú</a><a href="#calculadora">Calculadora</a><a href="#como">Cómo pedir</a><a href="#preguntas">Preguntas</a></nav>
+        <div class="cab__acciones">
+          <a class="boton boton--cta boton--chico" data-solo="1" href={wa("Hola, me interesa pedir alimento BARF para mi mascota")}><Icono nombre="whatsapp" />Pedir</a>
+          <button class="boton boton--cta boton--chico carrito-btn" data-desde="2" type="button" data-abrir-carrito>Mi pedido <span data-cuenta>0</span></button>
+          <a class="boton boton--sec boton--chico" data-desde="3" href={`${base}maqueta/cuenta/`}><Icono nombre="usuario" /><span class="sr-only">Mi cuenta</span></a>
+        </div>
+      </div>
+    </header>
+  </Fragment>
+
+  <section class="contenedor hero">
+    <div>
+      <p class="eyebrow">Alimento crudo · Mérida, Yuc.</p>
+      <h1>{NEGOCIO.lema}</h1>
+      <p class="lead">Alimento 100 % natural, crudo y balanceado, hecho en Mérida para perros y gatos. Sin harinas, sin cereales ni trigo, libre de químicos, colorantes y saborizantes artificiales.</p>
+      <div class="botones" style="margin-top:1.6rem">
+        <a class="boton boton--cta" href="#calculadora">Calcula su porción</a>
+        <a class="boton boton--sec" href="#menu">Ver el menú</a>
+      </div>
+      <p class="hero__datos"><span>★ {NEGOCIO.resenas.calificacion} · {NEGOCIO.resenas.total} reseñas en Google</span><span>Entrega a domicilio</span><span data-desde="3">Suscripción sin plazo forzoso</span></p>
+    </div>
+    <img src={`${base}img/hero.webp`} width="810" height="1440" alt="Un perro y un gato junto a una mesa con carne cruda y verduras" fetchpriority="high" />
+  </section>
+
+  <section class="seccion alterno" id="menu" aria-labelledby="menu-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Menú · precio por kilo</p>
+        <h2 id="menu-t" class="titulo-l">Cinco proteínas. Ingredientes reconocibles.</h2>
+      </div>
+      <ul class="menu" role="list">
+        {PROTEINAS.map((p) => (
+          <li class="prot" id={`prot-${p.id}`}>
+            <img src={`${base}img/menu-${p.id}.webp`} width="800" height="600" alt={`Carne cruda de ${p.nombre.toLowerCase()} para BARF`} loading="lazy" />
+            <div class="prot__cuerpo">
+              <div class="prot__fila"><h3>{p.nombre}</h3><span class="prot__precio">${p.precio} / kg</span></div>
+              <span class="prot__comp">{p.nombre.toUpperCase()} · FRUTAS · VERDURAS</span>
+              <p>{p.texto}</p>
+              <div class="prot__accion" data-desde="2">
+                <div class="paso" data-paso={p.id}><button type="button" data-menos aria-label={`Menos ${p.nombre}`}>−</button><output>1 kg</output><button type="button" data-mas aria-label={`Más ${p.nombre}`}>+</button></div>
+                <button class="boton boton--cta boton--chico" type="button" data-agregar={p.id}>Agregar</button>
+              </div>
+              <a data-solo="1" href={wa(`Hola, quiero pedir BARF de ${p.nombre.toLowerCase()}`)}>Pedir {p.nombre.toLowerCase()} ↗</a>
+            </div>
+          </li>
+        ))}
+        <li class="prot" id="prot-gato">
+          <img src={`${base}img/gato.webp`} width="900" height="900" alt="Gato junto a un plato de BARF" loading="lazy" />
+          <div class="prot__cuerpo">
+            <div class="prot__fila"><h3>BARF gato</h3><span class="prot__precio pendiente">Precio</span></div>
+            <span class="prot__comp">HUESO CARNOSO · CARNE MAGRA · VÍSCERAS</span>
+            <p>Una composición propia para gatos. 5 % de su peso corporal al día.</p>
+            <div class="prot__accion" data-desde="2">
+              <div class="paso" data-paso="gato"><button type="button" data-menos aria-label="Menos BARF gato">−</button><output>1 kg</output><button type="button" data-mas aria-label="Más BARF gato">+</button></div>
+              <button class="boton boton--cta boton--chico" type="button" data-agregar="gato">Agregar</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <p class="nota">Cada proteína tiene su propia página con ingredientes, para qué perros conviene y preguntas frecuentes: es lo que Google posiciona.</p>
+    </div>
+  </section>
+
+  <section class="seccion vino" id="calculadora" aria-labelledby="calc-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">¿Cuánto debe comer al día?</p>
+        <h2 id="calc-t" class="titulo-l">Calcula su porción <span data-desde="2">y arma el pedido</span></h2>
+      </div>
+      <form class="calc" data-calc onsubmit="return false">
+        <div>
+          <fieldset><legend>01 · ¿Quién lo disfruta?</legend>
+            <div class="opciones"><label><input type="radio" name="especie" value="perro" checked /><span>Perro</span></label><label><input type="radio" name="especie" value="gato" /><span>Gato</span></label></div>
+          </fieldset>
+          <fieldset><legend>02 · Su nombre</legend>
+            <input class="nombre" name="nombre" value="Kira" aria-label="Nombre de tu mascota" style="font:inherit;padding:.55rem .8rem;border-radius:10px;border:0;width:min(100%,16rem)" />
+          </fieldset>
+          <fieldset><legend>03 · Peso</legend>
+            <div class="peso"><input type="range" name="peso" min="1" max="60" step="0.5" value="12" aria-label="Peso en kilos" /><output data-peso>12 kg</output></div>
+          </fieldset>
+          <fieldset data-solo-perro><legend>04 · Etapa</legend>
+            <div class="opciones">
+              <label><input type="radio" name="etapa" value="cachorro" /><span>Cachorro</span></label>
+              <label><input type="radio" name="etapa" value="adulto" checked /><span>Adulto</span></label>
+              <label><input type="radio" name="etapa" value="senior" /><span>Senior</span></label>
+            </div>
+          </fieldset>
+          <fieldset data-etapa="cachorro" hidden><legend>05 · Meses</legend>
+            <div class="opciones">{PORCENTAJES.cachorro.map(([m, p], i) => <label><input type="radio" name="meses" value={p} checked={i === 0} /><span>{m}</span></label>)}</div>
+          </fieldset>
+          <fieldset data-etapa="adulto"><legend>05 · Actividad</legend>
+            <div class="opciones">
+              <label><input type="radio" name="act" value="3" /><span>Alta · 3 %</span></label>
+              <label><input type="radio" name="act" value="2.5" checked /><span>Media · 2.5 %</span></label>
+              <label><input type="radio" name="act" value="2" /><span>Baja · 2 %</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="resultado" aria-live="polite">
+          <p class="eyebrow" style="margin:0">Porción diaria estimada</p>
+          <p class="resultado__g"><span data-g>300</span><small>g / día</small></p>
+          <p><span data-pct>2.5</span> % de su peso · ≈ <span data-comida>150</span> g por comida · <span data-comidas>2</span> comidas al día</p>
+          <hr />
+          <div data-desde="2" style="display:grid;gap:.7rem">
+            <div class="fila">
+              <label>Para <select name="semanas"><option value="1">1 semana</option><option value="2" selected>2 semanas</option><option value="4">4 semanas</option></select></label>
+              <label>de <select name="proteina">{PROTEINAS.map((p) => <option value={p.id}>{p.nombre}</option>)}</select></label>
+            </div>
+            <p><b><span data-kg>4.5</span> kg</b> · <span data-precio>$270</span></p>
+            <div class="fila">
+              <button class="boton boton--cta boton--chico" type="button" data-agregar-calc>Agregar al pedido</button>
+              <button class="boton boton--sec boton--chico" type="button" data-desde="3" data-suscribir-calc>Recibirlo cada <span data-cada>2 semanas</span></button>
+            </div>
+          </div>
+          <a class="boton boton--cta boton--chico" data-solo="1" data-wa-calc href="#">Enviar cálculo por WhatsApp ↗</a>
+          <p class="aviso">Guía general, no una prescripción. La porción real puede variar: confírmala con tu veterinario.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="seccion" id="como" aria-labelledby="como-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion"><p class="eyebrow">Pedir es simple</p><h2 id="como-t" class="titulo-l">Del congelador al plato</h2></div>
+      <ol class="pasos3" role="list">
+        <li data-solo="1"><span class="num">01</span><h3>Escríbenos</h3><p>Envíanos un WhatsApp.</p></li>
+        <li data-desde="2"><span class="num">01</span><h3>Arma tu pedido</h3><p>Por kilo, con la porción que calculaste. <span data-desde="3">O suscríbete y olvídate.</span></p></li>
+        <li><span class="num">02</span><h3>Lo entregamos congelado</h3><p>En tu colonia, en el horario que elijas.</p></li>
+        <li><span class="num">03</span><h3>Descongela y sirve</h3><p>Pasa al refrigerador la porción de mañana y sírvela cruda.</p></li>
+      </ol>
+      <div data-desde="2" style="margin-top:3rem">
+        <h3 class="titulo-m" style="margin-bottom:1rem">Zonas de entrega <span class="etiqueta-plan">Plan 2</span></h3>
+        <ul class="zonas" role="list">{ZONAS.map((z) => <li><span>{z}</span><span class="pendiente">$ —</span></li>)}</ul>
+        <p class="nota">Colonias y costos de ejemplo: los define el negocio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion alterno" aria-labelledby="res-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion"><p class="eyebrow">Reseñas de Google · ★ {NEGOCIO.resenas.calificacion}</p><h2 id="res-t" class="titulo-l">Lo dicen quienes sirven cada plato</h2></div>
+      <ul class="resenas" role="list">{RESENAS.map((r) => <li><figure><blockquote>“{r.texto}”</blockquote><figcaption>— {r.autor}</figcaption></figure></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="seccion faq" id="preguntas" aria-labelledby="faq-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion"><p class="eyebrow">Preguntas frecuentes</p><h2 id="faq-t" class="titulo-l">Antes de tu primer pedido</h2></div>
+      {FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <Fragment slot="abajo">
+    <footer class="pie oscuro">
+      <div class="contenedor pie__fila">
+        <div><Logo tam={72} /><p style="margin-top:1rem">Alimento real para perros y gatos, preparado en Mérida, Yucatán.</p></div>
+        <div><h2>Visítanos</h2><ul role="list"><li>{NEGOCIO.direccion}</li><li><a href={`tel:+52${NEGOCIO.telefono.replaceAll(" ", "")}`}>{NEGOCIO.telefono}</a></li><li>{NEGOCIO.horario}</li><li>Compra en tienda · Entrega a domicilio</li></ul></div>
+        <div><h2>Síguenos</h2><ul role="list"><li><a href={NEGOCIO.facebook}>Facebook</a></li><li><span class="pendiente">Instagram</span></li><li><span class="pendiente">Correo</span></li><li><a href="https://www.google.com/search?q=ELEMENTAL+BARF+M%C3%A9rida">Reseñas en Google</a></li></ul></div>
+        <div><h2>Legal</h2><ul role="list"><li>Aviso de privacidad</li><li>Términos y condiciones</li><li>Responsable: <span class="pendiente">razón social</span></li></ul></div>
+      </div>
+    </footer>
+
+    <dialog class="carrito" data-carrito aria-labelledby="car-t">
+      <div class="carrito__in">
+        <header><h2 id="car-t" class="titulo-m">Mi pedido</h2><button class="x" type="button" data-cerrar aria-label="Cerrar">×</button></header>
+        <div class="carrito__cuerpo">
+          <ul class="carrito__lista" role="list" data-lista></ul>
+          <p class="vacio" data-vacio>Todavía no agregas nada.</p>
+          <label>Colonia<select name="colonia"><option value="">Elige tu colonia</option>{ZONAS.map((z) => <option>{z}</option>)}</select></label>
+          <label>Entrega<select name="horario"><option>Mañana, 9:00 a 13:00</option><option>Tarde, 15:00 a 19:00</option><option>Recojo en tienda</option></select></label>
+          <label>Pago<select name="pago"><option>Efectivo al recibir</option><option>Transferencia</option><option>Tarjeta en línea</option></select></label>
+          <label class="suscribir" data-desde="3"><input type="checkbox" name="repetir" /><span>Repetir este pedido cada <select name="cada" aria-label="Frecuencia"><option value="1">semana</option><option value="2" selected>2 semanas</option><option value="4">4 semanas</option></select><br /><small>Te avisamos por WhatsApp un día antes. Pausa o cambia cuando quieras.</small></span></label>
+        </div>
+        <footer>
+          <p class="carrito__total"><span>Total</span><span data-total>$0</span></p>
+          <p class="nota" style="margin:0">Más entrega: <span class="pendiente">costo por colonia</span></p>
+          <a class="boton boton--cta" data-enviar href="#" target="_blank" rel="noopener"><Icono nombre="whatsapp" />Enviar pedido por WhatsApp</a>
+        </footer>
+      </div>
+    </dialog>
+  </Fragment>
+</Base>
+
+<script>
+  import { PROTEINAS, wa } from "../../datos/negocio";
+  const precio: Record<string, number | null> = Object.fromEntries(PROTEINAS.map((p) => [p.id, p.precio]));
+  precio.gato = null;
+  const nombre: Record<string, string> = Object.fromEntries(PROTEINAS.map((p) => [p.id, p.nombre]));
+  nombre.gato = "BARF gato";
+  const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
+  const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+  const fmt = (n: number) => "$" + Math.round(n).toLocaleString("es-MX");
+  const kgTxt = (k: number) => `${+k.toFixed(1)} kg`;
+
+  // ---- pedido ----
+  const pedido = new Map<string, number>();
+  const dlg = $<HTMLDialogElement>("[data-carrito]");
+  const pintar = () => {
+    const lista = $("[data-lista]"); lista.innerHTML = "";
+    let total = 0, n = 0, falta = false;
+    for (const [id, kg] of pedido) {
+      n++; const p = precio[id]; if (p == null) falta = true; else total += p * kg;
+      const li = document.createElement("li");
+      li.innerHTML = `<span><b>${nombre[id]}</b><br><small>${kgTxt(kg)}</small></span><span>${p == null ? '<span class="pendiente">precio</span>' : fmt(p * kg)}</span><button class="x" type="button" aria-label="Quitar ${nombre[id]}">×</button>`;
+      li.querySelector("button")!.addEventListener("click", () => { pedido.delete(id); pintar(); });
+      lista.append(li);
+    }
+    $("[data-vacio]").hidden = n > 0;
+    $("[data-cuenta]").textContent = String(n);
+    $("[data-total]").textContent = fmt(total) + (falta ? " + gato" : "");
+    const f = (s: string) => $<HTMLSelectElement | HTMLInputElement>(`[name=${s}]`, dlg);
+    const rep = document.documentElement.dataset.plan === "3" && (f("repetir") as HTMLInputElement).checked;
+    const lineas = [...pedido].map(([id, kg]) => `• ${nombre[id]}: ${kgTxt(kg)}`).join("\n");
+    const msg = `Hola, quiero hacer este pedido:\n${lineas}\nTotal: ${fmt(total)}${falta ? " + BARF gato" : ""}\nColonia: ${f("colonia").value || "(por definir)"}\nEntrega: ${f("horario").value}\nPago: ${f("pago").value}` +
+      (rep ? `\nRepetir cada ${(f("cada") as HTMLSelectElement).selectedOptions[0].text}` : "");
+    $<HTMLAnchorElement>("[data-enviar]").href = wa(msg);
+  };
+  const agregar = (id: string, kg: number) => { pedido.set(id, (pedido.get(id) ?? 0) + kg); pintar(); dlg.showModal(); };
+  $$("[data-abrir-carrito]").forEach((b) => b.addEventListener("click", () => dlg.showModal()));
+  $("[data-cerrar]").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  $$("select, input", dlg).forEach((x) => x.addEventListener("change", pintar));
+  $$("[data-paso]").forEach((p) => {
+    let kg = 1; const o = $("output", p);
+    const set = (v: number) => { kg = Math.max(0.5, Math.min(30, v)); o.textContent = kgTxt(kg); };
+    $("[data-menos]", p).addEventListener("click", () => set(kg - 0.5));
+    $("[data-mas]", p).addEventListener("click", () => set(kg + 0.5));
+    $(`[data-agregar="${p.dataset.paso}"]`).addEventListener("click", () => agregar(p.dataset.paso!, kg));
+  });
+
+  // ---- calculadora ----
+  const form = $<HTMLFormElement>("[data-calc]");
+  let ultimo = { kg: 0, id: "pollo", nom: "", g: 0 };
+  const calc = () => {
+    const d = new FormData(form);
+    const gato = d.get("especie") === "gato", etapa = String(d.get("etapa"));
+    const peso = +d.get("peso")!;
+    $$("[data-solo-perro]").forEach((x) => (x.hidden = gato));
+    $$("[data-etapa]").forEach((x) => (x.hidden = gato || x.dataset.etapa !== (etapa === "cachorro" ? "cachorro" : etapa === "adulto" ? "adulto" : "-")));
+    const pct = gato ? 5 : etapa === "cachorro" ? +d.get("meses")! : etapa === "senior" ? 3 : +d.get("act")!;
+    const comidas = gato ? 3 : etapa === "cachorro" ? 3 : 2;
+    const g = Math.round((peso * 1000 * pct) / 100);
+    const sem = +d.get("semanas")!; const id = gato ? "gato" : String(d.get("proteina"));
+    const kg = Math.ceil((g * 7 * sem) / 500) / 2;
+    $("[data-peso]").textContent = kgTxt(peso);
+    $("[data-g]").textContent = String(g); $("[data-pct]").textContent = String(pct);
+    $("[data-comida]").textContent = String(Math.round(g / comidas)); $("[data-comidas]").textContent = String(comidas);
+    $("[data-kg]").textContent = String(kg);
+    $("[data-precio]").innerHTML = precio[id] == null ? '<span class="pendiente">precio por confirmar</span>' : fmt(kg * precio[id]!);
+    $("[data-cada]").textContent = sem === 1 ? "semana" : `${sem} semanas`;
+    $<HTMLSelectElement>("[name=proteina]").disabled = gato;
+    const nom = String(d.get("nombre") || "mi mascota");
+    ultimo = { kg, id, nom, g };
+    $<HTMLAnchorElement>("[data-wa-calc]").href = wa(`Hola, calculé la porción de ${nom}: ${gato ? "gato" : "perro"} de ${peso} kg, ${g} g al día. ¿Qué fórmula me recomiendan?`);
+  };
+  form.addEventListener("input", calc); calc();
+  $("[data-agregar-calc]").addEventListener("click", () => agregar(ultimo.id, ultimo.kg));
+  $("[data-suscribir-calc]").addEventListener("click", () => {
+    const cada = $<HTMLSelectElement>("[name=cada]", dlg); cada.value = $<HTMLSelectElement>("[name=semanas]").value;
+    $<HTMLInputElement>("[name=repetir]", dlg).checked = true; agregar(ultimo.id, ultimo.kg);
+  });
+  document.addEventListener("plan", pintar);
+  pintar();
+</script>

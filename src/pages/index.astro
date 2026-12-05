@@ -1,0 +1,238 @@
+---
+/* PROPUESTA COMERCIAL para Elemental BARF (Mérida). Planes y precios: src/datos/propuesta.ts */
+import Base from "../layouts/Base.astro";
+import Logo from "../componentes/Logo.astro";
+import Icono from "../componentes/Icono.astro";
+import { NEGOCIO } from "../datos/negocio";
+import { PLANES, FUNCIONES, REDES, VIDEOS, EXTRAS_REDES, FIRMA, FECHA, VIGENCIA, mxn, type IdPlan } from "../datos/propuesta";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const ids = Object.keys(PLANES) as IdPlan[];
+
+const FAVOR = [
+  { t: `${NEGOCIO.resenas.calificacion} ★ con ${NEGOCIO.resenas.total} reseñas en Google`, d: "Clientes que hablan de calidad, cumplimiento y resultados en sus perros. Es la mejor publicidad que puede tener un alimento." },
+  { t: "Un sitio nuevo y rápido", d: "Hecho este año, con textos para buscadores bien escritos y datos estructurados (tienda de mascotas, precios y calificación) que Google ya entiende." },
+  { t: "La calculadora de porción", d: "Pocas marcas de BARF la tienen. Sabe cuántos gramos come cada mascota al día: es la base para vender por suscripción." },
+  { t: "Precio claro y producto local", d: "Desde $60 el kilo, cinco proteínas y una fórmula para gatos, preparado en Mérida con proveedores de consumo humano." },
+];
+
+const HALLAZGOS = [
+  { t: "Avisos legales sin llenar", d: "Términos y condiciones y aviso de privacidad están publicados con «[NOMBRE / RAZÓN SOCIAL]», «[CORREO]» y «[CIUDAD]». La ley de protección de datos pide identificar al responsable y un medio de contacto." },
+  { t: "Cada pedido es una conversación", d: "No hay carrito, ni zonas o costo de entrega, ni formas de pago, ni pedido mínimo a la vista. Todo se resuelve mensaje por mensaje en WhatsApp, también fuera de horario." },
+  { t: "Nadie le recuerda al cliente que vuelva a pedir", d: "El BARF se compra cada semana o cada quince días, pero el sitio no guarda al cliente ni le avisa cuando se le va a acabar. La recompra depende de que él se acuerde." },
+  { t: "Cifras que se contradicen", d: "Adultos «entre el 2 % y el 3 %», pero «perros pequeños hasta el 8 %» y «punto de partida 7.5 %» para perros grandes. Gatos «5 %» y «entre 5 % y 10 %». Beneficios «de inmediato», «desde el tercer día» y «desde el primer mes»." },
+  { t: "Una sola página que posicionar", d: "El mapa del sitio tiene el inicio y tres páginas legales. No hay página por proteína, de gatos, de zonas ni de preguntas frecuentes, que es justo lo que la gente busca («¿es seguro el BARF?», «BARF para gatos Mérida»)." },
+  { t: "Fotos del menú diminutas", d: "Las fotos de las cinco proteínas miden 220 × 138 píxeles: en un celular actual se ven borrosas. Dos imágenes de beneficios traen la marca de agua de otra agencia." },
+  { t: "Enlaces sin foto", d: "El sitio no declara imagen para compartir: cuando alguien manda el enlace por WhatsApp o Facebook, sale sin foto." },
+  { t: "Redes que no se encuentran", d: "El sitio no enlaza a Facebook ni a Instagram, ni tiene correo. Quien llega por Google no puede seguir a la marca." },
+  { t: "Afirmaciones sin respaldo", d: "«Balanceada por especialistas» e «hipoalergénica» sin decir quién formuló la dieta. Con el nombre y la cédula del médico veterinario, la misma frase convence más y se defiende mejor." },
+];
+const dogKg = 12, gDia = dogKg * 1000 * 0.025, kgMes = (gDia * 30) / 1000;
+const anual = Math.round(kgMes * 12 * 65);
+---
+<Base titulo="Propuesta digital · Elemental BARF" descripcion="Propuesta para Elemental BARF: pedidos en línea, suscripción por porción y redes sociales con video hecho con IA.">
+  <header class="portada oscuro">
+    <div class="contenedor portada__fila">
+      <Logo tam={88} />
+      <p class="eyebrow">Propuesta digital · Mérida, Yucatán</p>
+      <h1>Que cada cliente vuelva a pedir sin tener que escribir</h1>
+      <p class="lead">Propuesta para Elemental BARF: tienda por kilo, suscripción calculada con la porción de cada mascota y redes sociales con video hecho con IA.</p>
+      <div class="botones">
+        <a class="boton boton--cta" href={`${base}maqueta/`}>Ver la maqueta<Icono nombre="flecha" /></a>
+        <a class="boton boton--sec" href="#planes">Comparar planes</a>
+        <a class="boton boton--sec" href="#redes">Ver los videos</a>
+      </div>
+      <ul class="portada__meta" role="list">
+        <li>Preparada por <b>{FIRMA.nombre} · {FIRMA.empresa}</b></li>
+        <li>Fecha: <b>{FECHA}</b></li>
+        <li>Vigencia: <b>{VIGENCIA}</b></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="seccion" aria-labelledby="favor-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Punto de partida</p>
+        <h2 id="favor-t" class="titulo-l">Lo que Elemental BARF ya tiene a favor</h2>
+      </div>
+      <ul class="bloques" role="list">{FAVOR.map((f) => <li><h3>{f.t}</h3><p>{f.d}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="seccion alterno" aria-labelledby="hall-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Diagnóstico · 5 de diciembre de 2026</p>
+        <h2 id="hall-t" class="titulo-l">Lo que encontramos en elementalbarf.com</h2>
+        <p class="lead">Revisamos el sitio, sus páginas legales, el mapa del sitio, el código que lee Google y las imágenes.</p>
+      </div>
+      <ol class="bloques" role="list">
+        {HALLAZGOS.map((h, i) => <li><span class="num">{String(i + 1).padStart(2, "0")}</span><h3>{h.t}</h3><p>{h.d}</p></li>)}
+      </ol>
+      <p class="nota">Facebook no permite revisar la página sin iniciar sesión, y el sitio no enlaza a Instagram: la revisión de redes (frecuencia, alcance, respuestas) la hacemos juntos en la reunión.</p>
+    </div>
+  </section>
+
+  <section class="seccion vino" aria-labelledby="idea-t">
+    <div class="contenedor idea">
+      <div>
+        <p class="eyebrow">La idea central</p>
+        <h2 id="idea-t" class="titulo-l">El BARF no se vende una vez: se vende cada semana</h2>
+        <p class="lead">La calculadora ya sabe cuánto come cada mascota. Con ese dato, el sitio puede proponer el pedido, programar la entrega y avisar antes de que se acabe. El cliente no tiene que acordarse ni escribir.</p>
+      </div>
+      <dl class="cuenta">
+        <div><dt>Perro adulto de {dogKg} kg, actividad media</dt><dd>{gDia} g al día</dd></div>
+        <div><dt>Al mes</dt><dd>{kgMes} kg</dd></div>
+        <div><dt>Al año, a $65 el kilo en promedio</dt><dd>{mxn(anual)}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="seccion" id="planes" aria-labelledby="planes-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Alcance y precios</p>
+        <h2 id="planes-t" class="titulo-l">Tres planes para el sitio</h2>
+        <p class="lead">Cada plan incluye todo lo del anterior. En la maqueta se cambia de plan desde la banda superior para ver la diferencia.</p>
+      </div>
+      <div class="tabla" role="region" aria-labelledby="planes-t" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Función</th>{ids.map((p) => <th scope="col">{PLANES[p].nombre}</th>)}</tr></thead>
+          <tbody>
+            {FUNCIONES.map(([f, desde]) => (
+              <tr><th scope="row">{f}</th>{ids.map((p) => +p >= desde ? <td class="si"><Icono nombre="check" /><span class="sr-only">Sí</span></td> : <td class="no">—<span class="sr-only">No</span></td>)}</tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr class="precio"><th scope="row">Implementación</th>{ids.map((p) => <td>{mxn(PLANES[p].implementacion)} <span class="iva">+ IVA</span></td>)}</tr>
+            <tr class="precio"><th scope="row">Mensualidad</th>{ids.map((p) => <td>{mxn(PLANES[p].mensual)} <span class="iva">+ IVA</span>{PLANES[p].notaMensual && <small>{PLANES[p].notaMensual}</small>}</td>)}</tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="nota">Precios en pesos mexicanos, más IVA. El Plan 1 se puede hacer sobre el sitio actual si nos dan acceso; los planes 2 y 3 necesitan servidor y base de datos propios, a nombre del negocio.</p>
+      <ul class="bloques condiciones" role="list">
+        <li><h3>Qué cubre la mensualidad</h3><p>Servidor, certificado HTTPS, respaldos diarios, actualizaciones de seguridad, soporte y cambios menores (precios, proteínas nuevas, horarios).</p></li>
+        <li><h3>Plazo mínimo de 12 meses</h3><p>Si el servicio se cancela antes, se cubre la diferencia contra el costo completo de implementación.</p></li>
+        <li><h3>Pago anual adelantado</h3><p>Al pagar 12 mensualidades por adelantado, una es sin costo.</p></li>
+        <li><h3>Todo a su nombre</h3><p>Dominio, datos de clientes y código son del negocio y se pueden mover a cualquier servidor.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion alterno" id="redes" aria-labelledby="redes-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Servicio complementario</p>
+        <h2 id="redes-t" class="titulo-l">Redes sociales con video hecho con IA</h2>
+        <p class="lead">Facebook, Instagram y TikTok. Videos con presentadora e ilustraciones generadas con IA, en el estilo del logotipo: la marca publica todas las semanas sin tener que grabar.</p>
+      </div>
+      <div class="tabla" role="region" aria-labelledby="redes-t" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Incluye al mes</th>{REDES.map((r) => <th scope="col">{r.nombre}</th>)}</tr></thead>
+          <tbody>
+            <tr><th scope="row">Publicaciones (imagen o carrusel)</th>{REDES.map((r) => <td>{r.publicaciones}</td>)}</tr>
+            <tr><th scope="row">Videos cortos (10 a 20 segundos)</th>{REDES.map((r) => <td>{r.cortos}</td>)}</tr>
+            <tr><th scope="row">Videos largos (aprox. 1 minuto)</th>{REDES.map((r) => <td class={r.largos ? undefined : "no"}>{r.largos ?? "—"}</td>)}</tr>
+            <tr><th scope="row">Respuesta a comentarios</th>{REDES.map((r) => <td>{r.comentarios}</td>)}</tr>
+            <tr><th scope="row">Mensajes privados</th>{REDES.map((r) => <td>{r.mensajes}</td>)}</tr>
+            <tr><th scope="row">Reporte mensual</th>{REDES.map((r) => <td>{r.reporte}</td>)}</tr>
+          </tbody>
+          <tfoot><tr class="precio"><th scope="row">Mensualidad</th>{REDES.map((r) => <td>{mxn(r.mensual)} <span class="iva">+ IVA</span></td>)}</tr></tfoot>
+        </table>
+      </div>
+      <p class="nota">Contratando sitio y el paquete Activo o Crecimiento: 10 % de descuento en redes. No incluye presupuesto de publicidad pagada en Meta. Una ronda de cambios por pieza.</p>
+      <ul class="bloques extras" role="list"><li><h3>Extras</h3><p>{EXTRAS_REDES.join(" · ")}</p></li></ul>
+
+      <h3 class="titulo-m videos-t">Videos de ejemplo para Elemental BARF</h3>
+      <ul class="videos" role="list">
+        {VIDEOS.map((v) => (
+          <li>
+            <video controls preload="none" playsinline width="1080" height="1920" poster={`${base}videos/${v.archivo}.webp`} aria-label={`Video: ${v.titulo}`}>
+              <source src={`${base}videos/${v.archivo}.mp4`} type="video/mp4" />
+            </video>
+            <p class="videos__formato">{v.formato}</p>
+            <h4>{v.titulo}</h4>
+            <p class="videos__idea">{v.idea}</p>
+            {v.horizontal && <a href={`${base}videos/${v.horizontal}.mp4`}>Versión horizontal 16:9 (YouTube, sitio web)</a>}
+          </li>
+        ))}
+      </ul>
+      <p class="nota">Muestras hechas para esta propuesta: la presentadora y las ilustraciones son generadas con IA y no representan a personal del negocio. Precios y datos tomados del sitio actual; los consejos de porción remiten al veterinario, como el sitio.</p>
+    </div>
+  </section>
+
+  <section class="seccion oscuro" id="maqueta" aria-labelledby="maq-t">
+    <div class="contenedor dos">
+      <div>
+        <p class="eyebrow">Maqueta</p>
+        <h2 id="maq-t" class="titulo-l">Pruébenla como cliente</h2>
+        <p class="lead">Con los colores, tipografías y textos del sitio actual. Calculen la porción de su perro, armen un pedido o una suscripción y vean cómo llega el mensaje a WhatsApp.</p>
+        <div class="botones" style="margin-top:1.5rem">
+          <a class="boton boton--cta" href={`${base}maqueta/`}>Abrir la tienda<Icono nombre="flecha" /></a>
+          <a class="boton boton--sec" href={`${base}maqueta/cuenta/`}>Cuenta del cliente (Plan 3)</a>
+        </div>
+      </div>
+      <ol class="revisar" role="list">
+        <li><b>Plan:</b> la banda superior cambia entre los planes 1, 2 y 3; aparecen o se ocultan el carrito, las zonas y la suscripción.</li>
+        <li><b>Calculadora → pedido:</b> la porción calculada se convierte en kilos para 1, 2 o 4 semanas.</li>
+        <li><b>Pendientes:</b> lo marcado con recuadro punteado es un dato que nos tienen que dar (zonas, costos de entrega, formas de pago).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="fases-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Plan de trabajo</p>
+        <h2 id="fases-t" class="titulo-l">Por fases, empezando por lo urgente</h2>
+      </div>
+      <ol class="bloques fases" role="list">
+        <li><span class="num">Semana 1</span><h3>Ajustes</h3><p>Avisos legales, imagen para compartir, cifras unificadas, fotos nuevas, páginas por proteína y preguntas frecuentes.</p></li>
+        <li><span class="num">Semanas 2 a 4</span><h3>Tienda</h3><p>Carrito por kilo, zonas de entrega, pedido completo por WhatsApp y panel de pedidos del día.</p></li>
+        <li><span class="num">Semanas 5 a 8</span><h3>Suscripción</h3><p>Cuenta del cliente, entregas recurrentes, avisos antes de que se acabe y cobro automático.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion alterno cierre" aria-labelledby="cierre-t">
+    <div class="contenedor">
+      <h2 id="cierre-t" class="titulo-l">Siguientes pasos</h2>
+      <ol>
+        <li>Completar los avisos legales: nombre o razón social, correo y ciudad.</li>
+        <li>Revisar la maqueta y elegir plan.</li>
+        <li>Darnos los datos que faltan: zonas y costo de entrega, pedido mínimo, formas de pago y quién formuló la dieta.</li>
+        <li>Elegir paquete de redes y darnos acceso a Facebook e Instagram.</li>
+      </ol>
+      <p class="firma">{FIRMA.nombre} · {FIRMA.empresa}<span>Contacto: {FIRMA.contacto ?? <span class="pendiente">Teléfono y correo por agregar</span>}</span></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .portada { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
+  .portada__fila { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+  .portada h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); max-width: 18ch; line-height: 1; }
+  .portada__meta { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: .95rem; opacity: .85; }
+  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
+  .idea { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2.5rem; align-items: center; }
+  .cuenta { display: grid; gap: 1px; background: color-mix(in srgb, var(--marca-papel) 25%, transparent); border-radius: 14px; overflow: hidden; }
+  .cuenta div { background: var(--marca-vino); padding: 1.1rem 1.4rem; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+  .cuenta dt { font-size: .95rem; opacity: .85; }
+  .cuenta dd { font: 600 clamp(1.6rem, 3vw, 2.2rem)/1 var(--fuente-serif); }
+  .cuenta div:last-child dd { color: #FFD9CC; }
+  .condiciones, .extras { margin-top: 1.5rem; }
+  .videos-t { margin: 3rem 0 1.25rem; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+  .videos li { display: flex; flex-direction: column; gap: .4rem; }
+  .videos video { width: 100%; aspect-ratio: 9 / 16; height: auto; background: var(--marca-tinta); border-radius: 14px; margin-bottom: .5rem; }
+  .videos__formato { font: 500 .78rem/1.3 var(--fuente-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--marca-carne); }
+  .videos h4 { font-size: 1.3rem; }
+  .videos__idea { font-size: .95rem; color: var(--marca-piedra); }
+  .videos a { font-size: .9rem; }
+  .revisar { display: flex; flex-direction: column; gap: 1rem; border-left: 3px solid var(--marca-coral); padding-left: 1.5rem; }
+  .revisar b { display: block; font-family: var(--fuente-mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #F0B9A8; }
+  .cierre ol { margin: 1.5rem 0 2rem; padding-left: 1.3rem; display: grid; gap: .6rem; font-size: 1.1rem; max-width: 48rem; }
+  .firma { font: 600 1.3rem/1.4 var(--fuente-serif); display: flex; flex-direction: column; }
+  .firma > span { font: 400 1rem/1.6 var(--fuente-sans); color: var(--marca-piedra); }
+</style>

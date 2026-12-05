@@ -1,0 +1,6 @@
+---
+interface Props { tam?: number; class?: string }
+const { tam = 56, class: clase } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<img class={clase} src={`${base}img/logo.webp`} width={tam} height={tam} alt="Elemental BARF" style="border-radius:50%;background:#fff" />

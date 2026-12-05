@@ -1,0 +1,36 @@
+---
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
+import "../estilos/marca.css";
+import "../estilos/base.css";
+
+interface Props { titulo: string; descripcion: string }
+const { titulo, descripcion } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+// Propuesta = noindex. Sitio final: INDEXAR=1 npm run build
+const indexar = process.env.INDEXAR === "1";
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {!indexar && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#1D1A17" />
+    <link rel="icon" type="image/png" href={`${base}img/logo.png`} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={new URL(`${base}img/og.jpg`, Astro.site).href} />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <slot name="arriba" />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <slot name="abajo" />
+  </body>
+</html>

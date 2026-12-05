@@ -1,0 +1,119 @@
+---
+/* MAQUETA · Cuenta del cliente (Plan 3): mascotas, suscripción, próxima entrega y aviso antes de que se acabe. Datos de ejemplo. */
+import Base from "../../../layouts/Base.astro";
+import Banda from "../../../componentes/Banda.astro";
+import Logo from "../../../componentes/Logo.astro";
+import Icono from "../../../componentes/Icono.astro";
+import "../../../estilos/maqueta.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const MASCOTAS = [
+  { nombre: "Kira", tipo: "Perra · 18 kg · adulta, actividad alta", g: 540, formula: "Res y pollo", img: "adulto" },
+  { nombre: "Michi", tipo: "Gato · 4 kg", g: 200, formula: "BARF gato", img: "gato" },
+];
+const SUSC: [string, string, number | null][] = [["Res", "4 kg", 280], ["Pollo", "3.5 kg", 210], ["BARF gato", "3 kg", null]];
+const HIST = [["27 nov", "Res 4 kg · Pollo 3.5 kg · Gato 3 kg", "Entregado"], ["13 nov", "Res 4 kg · Pollo 3.5 kg · Gato 3 kg", "Entregado"], ["30 oct", "Pollo 7.5 kg · Gato 3 kg", "Entregado"]];
+const pesos = (n: number) => "$" + n.toLocaleString("es-MX");
+---
+<Base titulo="Mi cuenta · Elemental BARF (maqueta)" descripcion="Maqueta de la cuenta del cliente con suscripción.">
+  <Fragment slot="arriba">
+    <Banda />
+    <header class="cab">
+      <div class="contenedor cab__fila">
+        <a class="cab__marca" href={`${base}maqueta/`}><Logo tam={46} /><span>ELEMENTAL<br />BARF</span></a>
+        <nav aria-label="Cuenta"><a href={`${base}maqueta/`}>Tienda</a><a href="#suscripcion">Suscripción</a><a href="#historial">Pedidos</a></nav>
+      </div>
+    </header>
+  </Fragment>
+
+  <div data-solo="1" style="padding:3rem 0"><div class="contenedor"><p class="lead">La cuenta del cliente es parte del Plan 3. Cambia de plan en la banda superior.</p></div></div>
+  <div data-solo-2 style="padding:3rem 0"><div class="contenedor"><p class="lead">La cuenta del cliente es parte del Plan 3. Cambia de plan en la banda superior.</p></div></div>
+
+  <div data-desde="3">
+    <section class="contenedor cuenta-cab">
+      <p class="eyebrow">Mi cuenta · ejemplo</p>
+      <h1 class="titulo-l">Hola, Mariana</h1>
+      <div class="proxima">
+        <div>
+          <p class="eyebrow" style="margin:0">Próxima entrega</p>
+          <p class="proxima__fecha">Jueves 11 de diciembre</p>
+          <p>9:00 a 13:00 · García Ginerés · cada 2 semanas</p>
+        </div>
+        <div>
+          <p><b>A Kira le quedan unos 4 días de alimento</b></p>
+          <div class="barra" role="img" aria-label="28 % restante"><span style="width:28%"></span></div>
+          <p class="nota" style="margin:0">Calculado con su porción: 540 g al día.</p>
+        </div>
+        <div class="botones">
+          <button class="boton boton--cta boton--chico" type="button"><Icono nombre="calendario" />Cambiar fecha</button>
+          <button class="boton boton--sec boton--chico" type="button">Pausar</button>
+          <button class="boton boton--sec boton--chico" type="button">Agregar algo a esta entrega</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="masc-t">
+      <div class="contenedor">
+        <h2 id="masc-t" class="titulo-m" style="margin-bottom:1rem">Mi manada</h2>
+        <ul class="manada" role="list">
+          {MASCOTAS.map((m) => (
+            <li><img src={`${base}img/${m.img}.webp`} width="160" height="160" alt="" /><div><h3>{m.nombre}</h3><p>{m.tipo}</p><p><b>{m.g} g al día</b> · {m.formula}</p></div></li>
+          ))}
+          <li class="manada__mas"><button class="boton boton--sec" type="button">+ Agregar mascota</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion alterno" id="suscripcion" aria-labelledby="sus-t">
+      <div class="contenedor dos-col">
+        <div>
+          <h2 id="sus-t" class="titulo-m" style="margin-bottom:1rem">Mi suscripción</h2>
+          <ul class="lineas" role="list">
+            {SUSC.map(([n, k, p]) => <li><span>{n}</span><span>{k}</span><span>{p == null ? <span class="pendiente">precio</span> : pesos(p)}</span></li>)}
+          </ul>
+          <p class="nota">Las cantidades salen de la porción de Kira y de Michi para 14 días. Si cambia su peso, se recalcula.</p>
+        </div>
+        <div>
+          <h2 class="titulo-m" style="margin-bottom:1rem">El aviso que recibe por WhatsApp</h2>
+          <div class="wa">
+            <p class="wa__de">Elemental BARF</p>
+            <p>¡Hola, Mariana! A Kira le quedan unos 3 días de alimento. Tu entrega está programada para el <b>jueves 11</b> por la mañana.</p>
+            <p>Responde <b>1</b> para confirmar, <b>2</b> para cambiar la fecha o <b>3</b> para agregar algo.</p>
+            <span class="wa__hora">10:02</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="historial" aria-labelledby="his-t">
+      <div class="contenedor">
+        <h2 id="his-t" class="titulo-m" style="margin-bottom:1rem">Mis pedidos</h2>
+        <div class="tabla"><table><thead><tr><th scope="col">Fecha</th><th scope="col">Pedido</th><th scope="col">Estado</th><th scope="col"><span class="sr-only">Acción</span></th></tr></thead>
+          <tbody>{HIST.map(([f, p, e]) => <tr><td>{f}</td><td>{p}</td><td>{e}</td><td><a href={`${base}maqueta/#menu`}>Repetir</a></td></tr>)}</tbody></table></div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  html:not([data-plan="2"]) [data-solo-2] { display: none; }
+  .cuenta-cab { padding-block: 2.5rem 1rem; }
+  .proxima { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem 2.5rem; align-items: center; background: var(--marca-tinta); color: var(--marca-papel); padding: 1.8rem; border-radius: 18px; }
+  .proxima .eyebrow { color: #F0B9A8; }
+  .proxima__fecha { font: 600 2rem/1.1 var(--fuente-serif); margin: .3rem 0; }
+  .proxima .nota { color: color-mix(in srgb, var(--marca-papel) 70%, transparent); }
+  .barra { height: .7rem; background: color-mix(in srgb, var(--marca-papel) 20%, transparent); border-radius: 999px; overflow: hidden; margin: .6rem 0; }
+  .barra span { display: block; height: 100%; background: var(--marca-coral); }
+  .proxima .boton--sec { color: var(--marca-papel); }
+  .manada { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+  .manada li { display: flex; gap: 1rem; align-items: center; background: var(--marca-blanco); border-radius: 16px; padding: 1rem; }
+  .manada img { width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: 50%; }
+  .manada h3 { font-size: 1.5rem; }
+  .manada p { color: var(--marca-piedra); font-size: .93rem; }
+  .manada__mas { justify-content: center; background: transparent !important; border: 2px dashed color-mix(in srgb, var(--marca-tinta) 25%, transparent); }
+  .dos-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2.5rem; }
+  .lineas li { display: grid; grid-template-columns: 1fr auto auto; gap: 1.5rem; padding: .8rem 0; border-bottom: 1px dashed color-mix(in srgb, var(--marca-tinta) 25%, transparent); }
+  .wa { background: #DCF8C6; color: #111; border-radius: 4px 16px 16px 16px; padding: 1rem 1.1rem .6rem; max-width: 26rem; display: grid; gap: .5rem; box-shadow: 0 2px 6px rgb(0 0 0 / .1); }
+  .wa__de { font-weight: 700; color: #075E54; font-size: .9rem; }
+  .wa__hora { justify-self: end; font-size: .75rem; color: #555; }
+</style>
