@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import Logo from "../componentes/Logo.astro";
 import Icono from "../componentes/Icono.astro";
 import { NEGOCIO } from "../datos/negocio";
-import { PLANES, FUNCIONES, REDES, VIDEOS, EXTRAS_REDES, FIRMA, FECHA, VIGENCIA, mxn, type IdPlan } from "../datos/propuesta";
+import { PLANES, FUNCIONES, REDES, VIDEOS, EXTRAS_REDES, FIRMA, FECHA, VIGENCIA, VALOR_RESCATE, PAGO_PRODUCTO, mxn, type IdPlan } from "../datos/propuesta";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const ids = Object.keys(PLANES) as IdPlan[];
@@ -30,16 +30,16 @@ const HALLAZGOS = [
 const dogKg = 12, gDia = dogKg * 1000 * 0.025, kgMes = (gDia * 30) / 1000;
 const anual = Math.round(kgMes * 12 * 65);
 ---
-<Base titulo="Propuesta digital · Elemental BARF" descripcion="Propuesta para Elemental BARF: pedidos en línea, suscripción por porción y redes sociales con video hecho con IA.">
+<Base titulo="Rescate de elementalbarf.com · Elemental BARF" descripcion="Propuesta para Elemental BARF: rescatar su página, sumarle redes con video hecho con IA y crecer por etapas según los resultados.">
   <header class="portada oscuro">
     <div class="contenedor portada__fila">
       <Logo tam={88} />
       <p class="eyebrow">Propuesta digital · Mérida, Yucatán</p>
-      <h1>Que cada cliente vuelva a pedir sin tener que escribir</h1>
-      <p class="lead">Propuesta para Elemental BARF: tienda por kilo, suscripción calculada con la porción de cada mascota y redes sociales con video hecho con IA.</p>
+      <h1>Rescatar su página y ponerla a vender</h1>
+      <p class="lead">Su página ya está pagada y es buena. La rescatamos sin costo de alta, la conectamos con sus redes y crecemos por etapas: solo se sube de etapa cuando los pedidos lo justifican.</p>
       <div class="botones">
         <a class="boton boton--cta" href={`${base}maqueta/`}>Ver la maqueta<Icono nombre="flecha" /></a>
-        <a class="boton boton--sec" href="#planes">Comparar planes</a>
+        <a class="boton boton--sec" href="#planes">Ver las etapas</a>
         <a class="boton boton--sec" href="#redes">Ver los videos</a>
       </div>
       <ul class="portada__meta" role="list">
@@ -93,44 +93,24 @@ const anual = Math.round(kgMes * 12 * 65);
     <div class="contenedor">
       <div class="cabeza-seccion">
         <p class="eyebrow">Alcance y precios</p>
-        <h2 id="planes-t" class="titulo-l">Tres planes para el sitio</h2>
-        <p class="lead">Cada plan incluye todo lo del anterior. En la maqueta se cambia de plan desde la banda superior para ver la diferencia.</p>
+        <h2 id="planes-t" class="titulo-l">Un plan que crece con sus ventas</h2>
+        <p class="lead">Empezamos con poco y sin costo de alta. Cuando los pedidos crecen, pasamos a la siguiente etapa, sin cobros retroactivos. Cada etapa incluye la página y las redes sociales.</p>
       </div>
+      <ol class="etapas" role="list">
+        {ids.map((p) => (
+          <li><span class="num">{PLANES[p].meta}</span><h3>{PLANES[p].nombre}</h3><p>{PLANES[p].resumen}</p><p class="etapas__precio">{mxn(PLANES[p].mensual)} <span class="iva">al mes + IVA</span></p></li>
+        ))}
+      </ol>
       <div class="tabla" role="region" aria-labelledby="planes-t" tabindex="0">
         <table>
-          <thead><tr><th scope="col">Función</th>{ids.map((p) => <th scope="col">{PLANES[p].nombre}</th>)}</tr></thead>
+          <thead><tr><th scope="col">Página</th>{ids.map((p) => <th scope="col">{PLANES[p].nombre}</th>)}</tr></thead>
           <tbody>
             {FUNCIONES.map(([f, desde]) => (
               <tr><th scope="row">{f}</th>{ids.map((p) => +p >= desde ? <td class="si"><Icono nombre="check" /><span class="sr-only">Sí</span></td> : <td class="no">—<span class="sr-only">No</span></td>)}</tr>
             ))}
           </tbody>
-          <tfoot>
-            <tr class="precio"><th scope="row">Implementación</th>{ids.map((p) => <td>{mxn(PLANES[p].implementacion)} <span class="iva">+ IVA</span></td>)}</tr>
-            <tr class="precio"><th scope="row">Mensualidad</th>{ids.map((p) => <td>{mxn(PLANES[p].mensual)} <span class="iva">+ IVA</span>{PLANES[p].notaMensual && <small>{PLANES[p].notaMensual}</small>}</td>)}</tr>
-          </tfoot>
-        </table>
-      </div>
-      <p class="nota">Precios en pesos mexicanos, más IVA. El Plan 1 se puede hacer sobre el sitio actual si nos dan acceso; los planes 2 y 3 necesitan servidor y base de datos propios, a nombre del negocio.</p>
-      <ul class="bloques condiciones" role="list">
-        <li><h3>Qué cubre la mensualidad</h3><p>Servidor, certificado HTTPS, respaldos diarios, actualizaciones de seguridad, soporte y cambios menores (precios, proteínas nuevas, horarios).</p></li>
-        <li><h3>Plazo mínimo de 12 meses</h3><p>Si el servicio se cancela antes, se cubre la diferencia contra el costo completo de implementación.</p></li>
-        <li><h3>Pago anual adelantado</h3><p>Al pagar 12 mensualidades por adelantado, una es sin costo.</p></li>
-        <li><h3>Todo a su nombre</h3><p>Dominio, datos de clientes y código son del negocio y se pueden mover a cualquier servidor.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="seccion alterno" id="redes" aria-labelledby="redes-t">
-    <div class="contenedor">
-      <div class="cabeza-seccion">
-        <p class="eyebrow">Servicio complementario</p>
-        <h2 id="redes-t" class="titulo-l">Redes sociales con video hecho con IA</h2>
-        <p class="lead">Facebook, Instagram y TikTok. Videos con presentadora e ilustraciones generadas con IA, en el estilo del logotipo: la marca publica todas las semanas sin tener que grabar.</p>
-      </div>
-      <div class="tabla" role="region" aria-labelledby="redes-t" tabindex="0">
-        <table>
-          <thead><tr><th scope="col">Incluye al mes</th>{REDES.map((r) => <th scope="col">{r.nombre}</th>)}</tr></thead>
-          <tbody>
+          <tbody class="grupo">
+            <tr><th scope="col" colspan="4">Redes sociales (Facebook, Instagram y TikTok), al mes</th></tr>
             <tr><th scope="row">Publicaciones (imagen o carrusel)</th>{REDES.map((r) => <td>{r.publicaciones}</td>)}</tr>
             <tr><th scope="row">Videos cortos (10 a 20 segundos)</th>{REDES.map((r) => <td>{r.cortos}</td>)}</tr>
             <tr><th scope="row">Videos largos (aprox. 1 minuto)</th>{REDES.map((r) => <td class={r.largos ? undefined : "no"}>{r.largos ?? "—"}</td>)}</tr>
@@ -138,10 +118,31 @@ const anual = Math.round(kgMes * 12 * 65);
             <tr><th scope="row">Mensajes privados</th>{REDES.map((r) => <td>{r.mensajes}</td>)}</tr>
             <tr><th scope="row">Reporte mensual</th>{REDES.map((r) => <td>{r.reporte}</td>)}</tr>
           </tbody>
-          <tfoot><tr class="precio"><th scope="row">Mensualidad</th>{REDES.map((r) => <td>{mxn(r.mensual)} <span class="iva">+ IVA</span></td>)}</tr></tfoot>
+          <tfoot>
+            <tr class="precio"><th scope="row">Costo de alta</th>{ids.map(() => <td>Sin costo</td>)}</tr>
+            <tr class="precio"><th scope="row">Mensualidad (página + redes)</th>{ids.map((p) => <td>{mxn(PLANES[p].mensual)} <span class="iva">+ IVA</span></td>)}</tr>
+          </tfoot>
         </table>
       </div>
-      <p class="nota">Contratando sitio y el paquete Activo o Crecimiento: 10 % de descuento en redes. No incluye presupuesto de publicidad pagada en Meta. Una ronda de cambios por pieza.</p>
+      <p class="nota">Precios en pesos mexicanos, más IVA. No incluye presupuesto de publicidad pagada en Meta.</p>
+      <ul class="bloques condiciones" role="list">
+        <li><h3>Rescate sin costo de alta</h3><p>Conservamos su diseño, sus textos, su calculadora y su dominio, y la pasamos a nuestro servidor. El rescate vale {mxn(VALOR_RESCATE)} + IVA y se bonifica completo.</p></li>
+        <li><h3>Plazo mínimo de 12 meses</h3><p>Si el servicio se cancela antes, se paga la parte del rescate que falte: por ejemplo, al cancelar en el mes 4, 8/12 de {mxn(VALOR_RESCATE)}.</p></li>
+        <li><h3>Se sube de etapa por resultados</h3><p>Cada pedido que sale de la página o de las redes llega a WhatsApp con un código, así los contamos juntos sin revisar sus ventas. Al cumplir la meta dos meses seguidos, se pasa a la siguiente etapa. En el mes 6 revisamos el plan juntos aunque no se haya llegado.</p></li>
+        <li><h3>Sin cobros retroactivos</h3><p>Al subir de etapa solo cambia la mensualidad desde ese mes. Lo construido en cada etapa no se cobra aparte.</p></li>
+        <li><h3>Parte en producto</h3><p>Hasta {mxn(PAGO_PRODUCTO)} de la mensualidad se pueden pagar en alimento, a precio de público.</p></li>
+        <li><h3>Todo a su nombre</h3><p>Dominio, datos de clientes y cuentas de redes son del negocio. Cambios fuera de lo incluido en cada etapa se cotizan aparte.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion alterno" id="redes" aria-labelledby="redes-t">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="eyebrow">Redes sociales</p>
+        <h2 id="redes-t" class="titulo-l">Videos hechos con IA, sin tener que grabar</h2>
+        <p class="lead">Presentadora e ilustraciones generadas con IA, en el estilo del logotipo. Los cuatro videos de ejemplo son suyos al empezar y se publican el primer mes.</p>
+      </div>
       <ul class="bloques extras" role="list"><li><h3>Extras</h3><p>{EXTRAS_REDES.join(" · ")}</p></li></ul>
 
       <h3 class="titulo-m videos-t">Videos de ejemplo para Elemental BARF</h3>
@@ -170,11 +171,11 @@ const anual = Math.round(kgMes * 12 * 65);
         <p class="lead">Con los colores, tipografías y textos del sitio actual. Calculen la porción de su perro, armen un pedido o una suscripción y vean cómo llega el mensaje a WhatsApp.</p>
         <div class="botones" style="margin-top:1.5rem">
           <a class="boton boton--cta" href={`${base}maqueta/`}>Abrir la tienda<Icono nombre="flecha" /></a>
-          <a class="boton boton--sec" href={`${base}maqueta/cuenta/`}>Cuenta del cliente (Plan 3)</a>
+          <a class="boton boton--sec" href={`${base}maqueta/cuenta/`}>Cuenta del cliente (etapa 3)</a>
         </div>
       </div>
       <ol class="revisar" role="list">
-        <li><b>Plan:</b> la banda superior cambia entre los planes 1, 2 y 3; aparecen o se ocultan el carrito, las zonas y la suscripción.</li>
+        <li><b>Etapa:</b> la banda superior cambia entre las etapas 1, 2 y 3; aparecen o se ocultan el carrito, las zonas y la suscripción.</li>
         <li><b>Calculadora → pedido:</b> la porción calculada se convierte en kilos para 1, 2 o 4 semanas.</li>
         <li><b>Pendientes:</b> lo marcado con recuadro punteado es un dato que nos tienen que dar (zonas, costos de entrega, formas de pago).</li>
       </ol>
@@ -185,12 +186,12 @@ const anual = Math.round(kgMes * 12 * 65);
     <div class="contenedor">
       <div class="cabeza-seccion">
         <p class="eyebrow">Plan de trabajo</p>
-        <h2 id="fases-t" class="titulo-l">Por fases, empezando por lo urgente</h2>
+        <h2 id="fases-t" class="titulo-l">Empezando por lo urgente</h2>
       </div>
       <ol class="bloques fases" role="list">
-        <li><span class="num">Semana 1</span><h3>Ajustes</h3><p>Avisos legales, imagen para compartir, cifras unificadas, fotos nuevas, páginas por proteína y preguntas frecuentes.</p></li>
-        <li><span class="num">Semanas 2 a 4</span><h3>Tienda</h3><p>Carrito por kilo, zonas de entrega, pedido completo por WhatsApp y panel de pedidos del día.</p></li>
-        <li><span class="num">Semanas 5 a 8</span><h3>Suscripción</h3><p>Cuenta del cliente, entregas recurrentes, avisos antes de que se acabe y cobro automático.</p></li>
+        <li><span class="num">Semanas 1 y 2</span><h3>Rescate</h3><p>Su página en nuestro servidor, con avisos legales, imagen para compartir, cifras unificadas, fotos nuevas, páginas por proteína y preguntas frecuentes. Se publican los cuatro videos.</p></li>
+        <li><span class="num">Desde el mes 1</span><h3>Redes y medición</h3><p>Publicaciones cada semana y código en cada pedido. Cada mes, reporte de pedidos que llegaron por la página y las redes.</p></li>
+        <li><span class="num">Al llegar a la meta</span><h3>Tienda y suscripción</h3><p>Carrito por kilo y zonas de entrega (etapa 2); luego cuenta del cliente, entregas recurrentes y avisos antes de que se acabe (etapa 3).</p></li>
       </ol>
     </div>
   </section>
@@ -199,10 +200,10 @@ const anual = Math.round(kgMes * 12 * 65);
     <div class="contenedor">
       <h2 id="cierre-t" class="titulo-l">Siguientes pasos</h2>
       <ol>
+        <li>Darnos acceso al dominio elementalbarf.com para pasar la página a nuestro servidor.</li>
         <li>Completar los avisos legales: nombre o razón social, correo y ciudad.</li>
-        <li>Revisar la maqueta y elegir plan.</li>
-        <li>Darnos los datos que faltan: zonas y costo de entrega, pedido mínimo, formas de pago y quién formuló la dieta.</li>
-        <li>Elegir paquete de redes y darnos acceso a Facebook e Instagram.</li>
+        <li>Darnos acceso a Facebook e Instagram.</li>
+        <li>Pasarnos los datos que faltan: precio del BARF gato, zonas y costo de entrega, formas de pago y quién formuló la dieta.</li>
       </ol>
       <p class="firma">{FIRMA.nombre} · {FIRMA.empresa}<span>Contacto: {FIRMA.contacto ?? <span class="pendiente">Teléfono y correo por agregar</span>}</span></p>
     </div>
@@ -222,6 +223,14 @@ const anual = Math.round(kgMes * 12 * 65);
   .cuenta dd { font: 600 clamp(1.6rem, 3vw, 2.2rem)/1 var(--fuente-serif); }
   .cuenta div:last-child dd { color: #FFD9CC; }
   .condiciones, .extras { margin-top: 1.5rem; }
+  .etapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-bottom: 2rem; counter-reset: e; }
+  .etapas li { background: var(--marca-blanco); border-radius: 16px; padding: 1.4rem; display: flex; flex-direction: column; gap: .5rem; border-top: 5px solid var(--marca-olivo); }
+  .etapas li:first-child { border-top-color: var(--marca-carne); }
+  .etapas .num { font: 500 .78rem/1.3 var(--fuente-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--marca-carne); }
+  .etapas h3 { font-size: 1.5rem; }
+  .etapas p { color: var(--marca-piedra); }
+  .etapas__precio { margin-top: auto; font: 600 2rem/1 var(--fuente-serif); color: var(--marca-tinta) !important; padding-top: .5rem; }
+  .grupo th[colspan] { font: 500 .8rem/1.3 var(--fuente-mono); letter-spacing: .08em; text-transform: uppercase; padding-top: 1.5rem; }
   .videos-t { margin: 3rem 0 1.25rem; }
   .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
   .videos li { display: flex; flex-direction: column; gap: .4rem; }
