@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elemental BARF · Identidad de marca</title>
+<meta name="description" content="Manual de identidad de marca de Elemental BARF, alimento BARF para perros y gatos en Mérida, Yucatán.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo/sello.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Colores de marca (de la hoja de estilos de elementalbarf.com) */
+  --carne:#7C140A; --vino:#60132A; --olivo:#45472E; --coral:#C9302D; --salmon:#F0B9A8;
+  /* Neutros */
+  --papel:#F2EADE; --papel-2:#E3D5C4; --blanco:#FBF8F3; --tinta:#1D1A17; --piedra:#6B655E;
+  --linea:#ddd0bf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.65 "Manrope",system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--carne)}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em;margin:0 0 .5em}
+h2{font-size:clamp(2rem,4vw,2.9rem)}
+h3{font-size:1.35rem;margin-top:1.6em}
+.acento{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:"JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--piedra)}
+.lead{font-size:1.2rem;max-width:62ch}
+.nota{background:var(--blanco);border-left:5px solid var(--carne);padding:12px 16px;border-radius:0 12px 12px 0;font-size:.95rem;margin:1.2em 0}
+.nota b{color:var(--carne)}
+.tag{display:inline-block;font:500 .68rem/1.6 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--salmon);color:var(--vino);padding:1px 9px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.falta{outline:2px dashed var(--coral);outline-offset:2px;padding:0 .2em}
+
+/* Navegación */
+nav{position:sticky;top:0;z-index:10;background:rgba(242,234,222,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:.9rem}
+nav a:hover{color:var(--carne)}
+nav .marca{display:flex;align-items:center;gap:8px;font-family:"Newsreader",serif;font-weight:700;font-size:1.2rem;color:var(--carne);margin-right:8px}
+nav .marca img{width:30px;height:30px}
+
+/* Portada */
+.portada{position:relative;overflow:hidden;padding:70px 0 80px;text-align:center;background:var(--tinta);color:var(--papel)}
+.portada::before{content:"";position:absolute;inset:auto -10% -55% -10%;height:80%;background:radial-gradient(ellipse at center,rgba(124,20,10,.55),transparent 65%);z-index:0}
+.portada .wrap{position:relative;z-index:1}
+.portada img{width:min(260px,60vw);margin:0 auto 22px}
+.portada .eyebrow{color:var(--salmon)}
+.portada h1{font-size:clamp(1.2rem,2.4vw,1.55rem);font-weight:400;font-style:italic;color:rgba(242,234,222,.78);max-width:40ch;margin:0 auto}
+.portada .lema{font-family:"Newsreader",serif;font-weight:600;font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.08;margin:.25em 0 .4em}
+.portada .lema em{color:var(--salmon)}
+
+section{padding:72px 0;border-top:1px solid var(--linea)}
+section:nth-of-type(even){background:var(--blanco)}
+.num{font-family:"Newsreader",serif;font-style:italic;font-weight:600;font-size:2.4rem;letter-spacing:0;text-transform:none;color:var(--carne);margin-right:10px;vertical-align:-.12em}
+
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{border-radius:14px;padding:22px;border:1px solid var(--linea)}
+section:nth-of-type(even) .card{background:var(--papel)}
+section:nth-of-type(odd) .card{background:var(--blanco)}
+.card h4{font-family:"Newsreader",serif;font-weight:600;font-size:1.2rem;margin:0 0 .3em}
+.card p{margin:0}
+.valor .ico{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--carne);letter-spacing:.1em;margin-bottom:8px}
+
+/* Tono */
+.si,.no{border-radius:14px;padding:18px 20px}
+.si{background:#eceee0;border:1px solid #c9cdb0}
+.no{background:#f6e3df;border:1px solid #e6bcb3}
+.si h4,.no h4{font-family:"Newsreader",serif;font-size:1.15rem;margin:0}
+.si h4::before{content:"✓ ";color:var(--olivo)}.no h4::before{content:"✕ ";color:var(--coral)}
+.si ul,.no ul{margin:.4em 0 0;padding-left:1.1em}
+
+/* Logo */
+.lienzo{border-radius:14px;display:flex;align-items:center;justify-content:center;min-height:280px;padding:28px}
+.lienzo.claro{background:var(--blanco);border:1px solid var(--linea)}
+.lienzo img{max-height:230px}
+.lienzo.papel{background:var(--papel);border:1px solid var(--linea)}
+.lienzo.papel img{mix-blend-mode:multiply}
+/* Negativo: invierte el grabado y deja ver el fondo */
+.negativo{filter:invert(1);mix-blend-mode:screen}
+.firma-txt{font-family:"Manrope",sans-serif;font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:clamp(1.2rem,2vw,1.5rem);text-align:center;line-height:1.3}
+.firma-txt small{display:block;font:500 .62em/1.6 "JetBrains Mono",monospace;letter-spacing:.1em;opacity:.75;margin-top:8px;white-space:nowrap}
+.pie{font-size:.88rem;color:var(--piedra);margin-top:8px}
+.incorrecto{position:relative}
+.incorrecto::after{content:"✕";position:absolute;top:10px;right:14px;background:var(--coral);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.proteccion{position:relative;outline:2px dashed var(--carne);outline-offset:-2px}
+
+/* Color */
+.proporcion{display:flex;height:90px;border-radius:14px;overflow:hidden;margin-bottom:8px;border:1px solid var(--linea)}
+.proporcion span{display:flex;align-items:flex-end;padding:8px 10px;font:500 .72rem/1 "JetBrains Mono",monospace;letter-spacing:.06em}
+.muestra{border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:var(--blanco);cursor:pointer;transition:transform .15s}
+.muestra:hover{transform:translateY(-3px)}
+.muestra .c{height:110px;display:flex;align-items:flex-end;padding:10px 12px;font-family:"Newsreader",serif;font-weight:600;font-size:1.7rem}
+.muestra .d{padding:10px 12px;font-size:.88rem}
+.muestra .d b{display:block;font-size:1rem}
+.muestra .d code{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--piedra)}
+.copiado{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--tinta);color:var(--papel);padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;font-weight:600}
+.copiado.ver{opacity:1}
+
+/* Tipografía */
+.tipo{padding:24px;border-radius:14px;background:var(--blanco);border:1px solid var(--linea)}
+.tipo .muestra-t{font-size:2.4rem;line-height:1.1;margin:.2em 0}
+.tipo small{color:var(--piedra)}
+
+/* Imágenes */
+.foto{border-radius:14px;overflow:hidden;background:var(--blanco);border:1px solid var(--linea)}
+.foto img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.foto.vertical img{aspect-ratio:9/16}
+.foto figcaption{padding:10px 14px;font-size:.88rem;color:var(--piedra)}
+figure{margin:0}
+.detalle{aspect-ratio:1/1;background:url(assets/logo/sello.png) 50% 42%/260% no-repeat var(--blanco)}
+
+/* Plantilla post */
+.post{aspect-ratio:4/5;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12% 10%;position:relative;color:var(--papel);font-family:"Newsreader",serif;font-weight:600;font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.12}
+.post em{font-style:normal;color:var(--salmon)}
+.post .ceja{font:500 .62rem/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;color:var(--salmon)}
+.post .sello{position:absolute;top:7%;left:50%;transform:translateX(-50%);width:17%}
+.post .pie-post{position:absolute;bottom:6%;left:0;right:0;font:500 .58rem/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.post.claro{color:var(--tinta)}
+.post.claro em,.post.claro .ceja{color:var(--carne)}
+
+/* Menú */
+.prote{border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:var(--papel)}
+.prote img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.prote div{padding:12px 14px}
+.prote b{font-family:"Newsreader",serif;font-size:1.2rem}
+.prote .precio{float:right;font:500 .85rem/1.9 "JetBrains Mono",monospace;color:var(--carne)}
+.prote p{margin:.2em 0 0;font-size:.9rem;color:var(--piedra)}
+
+/* Canales */
+.canal{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tinta)}
+.canal .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--papel);font-weight:700;flex:none;font-size:.9rem}
+.canal small{display:block;color:var(--piedra)}
+
+.pendientes li{margin-bottom:.5em}
+footer{padding:50px 0;text-align:center;color:rgba(242,234,222,.7);font-size:.9rem;background:var(--tinta)}
+footer img{width:64px;margin:0 auto 10px}
+footer .acento{font-size:1.6rem;color:var(--papel)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <span class="marca"><img src="assets/logo/sello.png" alt="">Elemental BARF</span>
+    <a href="#esencia">Esencia</a>
+    <a href="#tono">Tono</a>
+    <a href="#logo">Logotipo</a>
+    <a href="#color">Color</a>
+    <a href="#tipografia">Tipografía</a>
+    <a href="#grafica">Gráfica</a>
+    <a href="#fotografia">Fotografía</a>
+    <a href="#aplicaciones">Aplicaciones</a>
+    <a href="#menu">Menú</a>
+    <a href="#canales">Canales</a>
+    <a href="#pendientes">Pendientes</a>
+  </div>
+</nav>
+
+<header class="portada">
+  <div class="wrap">
+    <img src="assets/logo/sello.png" alt="Logotipo de Elemental BARF: cabeza de husky en grabado de tinta dentro de un círculo, con las palabras Elemental arriba y BARF abajo">
+    <p class="eyebrow">Manual de identidad de marca · v0.1 · diciembre 2026</p>
+    <p class="lema">Alimentación real para una <em>vida extraordinaria.</em></p>
+    <h1>Guía para que todo lo que hagamos se vea y se sienta como Elemental BARF.</h1>
+  </div>
+</header>
+
+<main>
+
+<section id="esencia">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">01</span>Esencia</p>
+    <h2>Quiénes somos</h2>
+    <p class="lead"><strong>Elemental BARF</strong> prepara en Mérida alimento crudo (BARF) para perros y gatos: carne, órganos, hueso carnoso y verduras, sin harinas ni cereales, con ingredientes de consumo humano. Se vende por kilo, congelado y en porciones.</p>
+
+    <div class="grid g2" style="margin-top:28px">
+      <figure class="foto"><img src="assets/img/hero.webp" alt="Perro y gato junto a zanahorias y un trozo de carne cruda" style="aspect-ratio:4/5;object-position:center 30%"><figcaption>Perros y gatos fuertes, sanos y felices: la promesa de la marca.</figcaption></figure>
+      <div>
+        <h3 style="margin-top:0">Propósito <span class="tag">propuesta</span></h3>
+        <p>Que cada familia en Mérida pueda darle a su perro o a su gato comida real, en la porción justa, sin complicarse.</p>
+        <h3>Qué hacemos</h3>
+        <ul>
+          <li>Cinco proteínas para perro (pollo, res, caballo, cerdo y pescado) y una fórmula para gato.</li>
+          <li>Porción calculada según peso, edad y actividad, con la calculadora del sitio.</li>
+          <li>Entrega a domicilio en Mérida, congelado y listo para servir.</li>
+          <li>Acompañamiento por WhatsApp para quien hace la transición a BARF.</li>
+        </ul>
+        <h3>Para quién</h3>
+        <p>Personas en Mérida que tratan a su mascota como familia, leen etiquetas y quieren saber qué come. Desde quien apenas oye hablar del BARF hasta quien ya lo prepara en casa y prefiere comprarlo listo.</p>
+        <h3>Compromiso</h3>
+        <p class="acento" style="font-size:1.5rem;color:var(--carne);margin:0">Fuertes, sanos y felices.</p>
+      </div>
+    </div>
+
+    <h3>Valores</h3>
+    <div class="grid g3">
+      <div class="card valor"><div class="ico">01 · INGREDIENTES</div><h4>Comida real</h4><p>Ingredientes que reconoces. Sin harinas, sin cereales, sin rellenos.</p></div>
+      <div class="card valor"><div class="ico">02 · CALIDAD</div><h4>Consumo humano</h4><p>Los mismos proveedores y el mismo cuidado que en la cocina de casa.</p></div>
+      <div class="card valor"><div class="ico">03 · ORIGEN</div><h4>Hecho en Mérida</h4><p>Preparado localmente y entregado congelado, sin viajes largos.</p></div>
+      <div class="card valor"><div class="ico">04 · PORCIÓN</div><h4>La medida justa</h4><p>Cada mascota come lo que necesita, ni más ni menos. La calculadora lo hace fácil.</p></div>
+      <div class="card valor"><div class="ico">05 · CLARIDAD</div><h4>Precio honesto</h4><p>Precio por kilo a la vista, desde $60. Sin letras chiquitas.</p></div>
+      <div class="card valor"><div class="ico">06 · RESPALDO</div><h4>Con fundamento</h4><p>Decimos lo que sabemos y cuidamos lo que prometemos. Siempre, de la mano del veterinario.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tono">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">02</span>Personalidad y tono</p>
+    <h2>Cómo hablamos</h2>
+    <p class="lead">Hablamos como alguien que sabe de nutrición animal y quiere a los perros tanto como tú: directo, claro y con calma. Tuteamos. Explicamos el porqué sin dar sermones y sin asustar a nadie.</p>
+    <div class="grid g4" style="margin:24px 0">
+      <div class="card"><h4>Honesta</h4><p>Dice qué lleva y qué no. No exagera.</p></div>
+      <div class="card"><h4>Experta</h4><p>Sabe de porciones, proteínas y conservación.</p></div>
+      <div class="card"><h4>Cercana</h4><p>Responde como un vecino, no como un call center.</p></div>
+      <div class="card"><h4>Natural</h4><p>Pocas palabras, como pocos ingredientes.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="si"><h4>Así sí</h4><ul>
+        <li>“Cinco proteínas. Ingredientes que reconoces.”</li>
+        <li>Frases cortas, con un dato concreto (gramos, precio, pasos).</li>
+        <li>Porciones siempre con “guía general, confírmala con tu veterinario”.</li>
+        <li>Invitar a escribir: “¿Dudas? Escríbenos por WhatsApp.”</li>
+      </ul></div>
+      <div class="no"><h4>Así no</h4><ul>
+        <li>Promesas de salud sin respaldo (“cura alergias”, “resultados desde el tercer día”).</li>
+        <li>Atacar a quien da croquetas o hacer sentir culpa.</li>
+        <li>Tecnicismos sin explicar o cifras que se contradicen.</li>
+        <li>MAYÚSCULAS para gritar, exceso de emojis o tono de oferta.</li>
+      </ul></div>
+    </div>
+    <div class="nota"><b>A validar con el negocio:</b> estos rasgos salen del sitio actual y de las reseñas de sus clientes. Conviene que el equipo confirme que se reconoce en ellos.</div>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">03</span>Logotipo</p>
+    <h2>El sello</h2>
+    <p class="lead">El logotipo es un <strong>sello circular</strong>: la cara de un husky en grabado de tinta, con <em>ELEMENTAL</em> en arco arriba y <em>BARF</em> abajo. El husky habla del origen de la dieta (lo que comería un lobo) y su sonrisa, de una mascota feliz.</p>
+
+    <div class="grid g4" style="margin-top:24px">
+      <div>
+        <div class="lienzo claro"><img src="assets/logo/sello.png" alt="Sello principal en tinta sobre blanco"></div>
+        <p class="pie"><b>Principal · tinta sobre blanco.</b> Para perfil de redes, etiquetas, web e impresos.</p>
+      </div>
+      <div>
+        <div class="lienzo" style="background:var(--tinta)"><img src="assets/logo/sello.png" alt="Sello con su círculo blanco sobre fondo tinta"></div>
+        <p class="pie"><b>Sello con círculo blanco.</b> Sobre tinta, vino o fotos oscuras, como en los videos. El círculo blanco funciona como ficha.</p>
+      </div>
+      <div>
+        <div class="lienzo" style="background:var(--carne)"><img class="negativo" src="assets/logo/sello.png" alt="Sello en negativo, trazo claro sobre rojo carne"></div>
+        <p class="pie"><b>Negativo.</b> Trazo claro sin círculo de fondo, sobre carne, vino o tinta. Para empaques, bolsas y camisetas.</p>
+      </div>
+      <div>
+        <div class="lienzo papel"><div class="firma-txt" style="color:var(--tinta)">Elemental<br>BARF<small>Alimento real · Mérida</small></div></div>
+        <p class="pie"><b>Firma tipográfica.</b> Para espacios donde el sello no se lee: cintillos, pies de página, firmas de correo. <span class="tag">propuesta</span></p>
+      </div>
+    </div>
+
+    <div class="nota"><b>Provisional:</b> el sello viene de un PNG de 512 px. Sirve en pantalla, pero hay que pedir los <b>archivos originales</b> (SVG, AI o PDF vectorial) antes de imprimir etiquetas, bolsas o lonas. También el nombre de la fuente de las letras del sello.</div>
+
+    <h3>Reglas de uso</h3>
+    <div class="grid g3">
+      <div class="card"><h4>Área de protección</h4><p>Deja libre alrededor del sello un espacio igual a la altura de la “B” de BARF. Nada de texto ni bordes dentro de esa zona.</p></div>
+      <div class="card"><h4>Tamaño mínimo</h4><p>48 px de ancho en pantalla o 2 cm impreso. Más chico, el grabado se vuelve una mancha; usa la firma tipográfica.</p></div>
+      <div class="card"><h4>Posición en posts</h4><p>Centrado arriba, a unos 15–20% del ancho de la imagen, con la ceja en mono debajo. En fotos, esquina superior izquierda.</p></div>
+    </div>
+
+    <h3>Usos incorrectos</h3>
+    <div class="grid g4">
+      <div><div class="lienzo claro incorrecto" style="min-height:170px"><img src="assets/logo/sello.png" alt="" style="transform:scaleX(1.5);max-height:110px"></div><p class="pie">No deformar ni estirar.</p></div>
+      <div><div class="lienzo claro incorrecto" style="min-height:170px"><img src="assets/logo/sello.png" alt="" style="max-height:120px;filter:sepia(1) hue-rotate(60deg) saturate(4)"></div><p class="pie">No colorear el grabado (verde, dorado, degradados).</p></div>
+      <div><div class="lienzo incorrecto" style="min-height:170px;background:url(assets/img/menu-res.webp) center/cover"><img class="negativo" src="assets/logo/sello.png" alt="" style="max-height:120px"></div><p class="pie">No poner el negativo sobre fotos con mucho detalle.</p></div>
+      <div><div class="lienzo claro incorrecto" style="min-height:170px"><img src="assets/logo/sello.png" alt="" style="max-height:120px;transform:rotate(-18deg);box-shadow:0 8px 18px rgba(0,0,0,.35);border-radius:50%"></div><p class="pie">No rotar ni agregar sombras o efectos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="color">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">04</span>Color</p>
+    <h2>Paleta de color</h2>
+    <p class="lead">Una paleta de carnicería fina: papel crudo, tinta y rojo carne, con vino y olivo de apoyo. Sale directamente de la hoja de estilos de elementalbarf.com. <em>Toca cualquier color para copiar su código.</em></p>
+
+    <h3>Proporción de uso</h3>
+    <div class="proporcion" role="img" aria-label="Proporción: papel 55%, tinta 20%, carne 12%, vino 8%, olivo 5%">
+      <span style="flex:55;background:var(--papel)">PAPEL 55%</span>
+      <span style="flex:20;background:var(--tinta);color:var(--papel)">TINTA 20%</span>
+      <span style="flex:12;background:var(--carne);color:var(--papel)">CARNE 12%</span>
+      <span style="flex:8;background:var(--vino);color:var(--papel)">VINO</span>
+      <span style="flex:5;background:var(--olivo);color:var(--papel)"></span>
+    </div>
+    <p class="pie">Mucho papel, la tinta para el texto y el rojo carne para lo importante: botones, precios y una palabra destacada.</p>
+
+    <h3>Colores de marca</h3>
+    <div class="grid g4" data-grupo="principal"></div>
+
+    <h3>Neutros</h3>
+    <div class="grid g4" data-grupo="neutros"></div>
+
+    <div class="nota"><b>Legibilidad:</b> cada muestra indica su contraste con texto papel y con tinta (mínimo 4.5 para texto normal, 3 para títulos grandes).<br>· <b>Carne, vino, olivo y tinta</b>: texto papel siempre.<br>· <b>Coral</b>: solo en títulos grandes o detalles (avisos, etiquetas). Para párrafos, carne.<br>· <b>Salmón</b>: solo como acento sobre tinta o vino (la palabra destacada de un título, cejas). Nunca como fondo de texto en papel.<br>· <b>Piedra</b>: textos secundarios sobre papel o blanco; ya está oscurecida para cumplir AA.</div>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">05</span>Tipografía</p>
+    <h2>Tipografías</h2>
+    <p class="lead">Tres familias gratuitas, las mismas del sitio actual: una serif editorial para titular, una sans limpia para leer y una monoespaciada para etiquetas, como de báscula o ticket de carnicería.</p>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="tipo">
+        <small>Títulos · Newsreader</small>
+        <p class="muestra-t" style="font-family:'Newsreader';font-weight:600">Del congelador <span style="color:var(--carne)">al plato.</span></p>
+        <small>Serif editorial, con peso. Para títulos, frases de post y precios grandes. La segunda parte de un título puede ir en carne o salmón.</small>
+      </div>
+      <div class="tipo">
+        <small>Texto · Manrope</small>
+        <p class="muestra-t" style="font-family:'Manrope';font-size:1.25rem;line-height:1.5">Carne, órganos, hueso carnoso y verduras. Sin harinas ni cereales.</p>
+        <small>Sans geométrica y clara. Para párrafos, botones, menús y subtítulos de video.</small>
+      </div>
+      <div class="tipo">
+        <small>Etiquetas · JetBrains Mono</small>
+        <p class="muestra-t" style="font-family:'JetBrains Mono';font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:1.3rem;color:var(--carne)">02 · Menú · $60/kg</p>
+        <small>Monoespaciada en mayúsculas, con tracking amplio. Para cejas, numeración, gramos y precios pequeños.</small>
+      </div>
+      <div class="tipo">
+        <small>Jerarquía en un post</small>
+        <p style="font:500 .75rem/1.3 'JetBrains Mono';letter-spacing:.14em;color:var(--carne);margin:.6em 0 .2em">03 · ¿CUÁNTO DEBE COMER AL DÍA?</p>
+        <p style="font:600 2rem/1.05 'Newsreader';margin:0">¿Cuánto BARF le doy?</p>
+        <p style="font:400 1rem/1.5 'Manrope';margin:.4em 0 0">2.5 % de su peso al día. Guía general, confírmala con tu veterinario.</p>
+      </div>
+    </div>
+    <div class="nota"><b>A confirmar:</b> las letras del sello (una sans geométrica muy gruesa) no corresponden a estas familias. Si el negocio tiene el nombre de la fuente, la registramos aquí solo para usos del logotipo.</div>
+  </div>
+</section>
+
+<section id="grafica">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">06</span>Gráfica e ilustración</p>
+    <h2>Grabado en tinta</h2>
+    <p class="lead">El mundo visual de la marca es el del grabado: líneas finas de tinta, tramas para las sombras y nada de colores degradados. Es artesanal y serio a la vez, como un buen carnicero de barrio.</p>
+    <div class="grid g3" style="margin-top:20px">
+      <figure class="foto"><div class="detalle" role="img" aria-label="Detalle del grabado del husky"></div><figcaption>Detalle del sello: trazos finos y tramas, sin rellenos de color.</figcaption></figure>
+      <figure class="foto"><img src="assets/img/03-cuanto-le-doy.webp" alt="Ilustración en grabado de un perro sentado sobre una báscula, en trazo claro sobre fondo vino" style="object-position:center 30%"><figcaption>Ilustraciones nuevas en el mismo estilo, en trazo papel sobre vino o tinta.</figcaption></figure>
+      <figure class="foto"><img src="assets/img/02-cinco-proteinas.webp" alt="Pieza tipográfica: Cinco proteínas. Ingredientes que reconoces." style="object-position:center 35%"><figcaption>Cuando no hay ilustración, la tipografía y el papel hacen el trabajo.</figcaption></figure>
+    </div>
+    <h3>Repertorio de elementos</h3>
+    <p>🐺 husky y perros de trabajo · 🐈 gatos · 🥩 cortes y piezas de carne · 🦴 hueso carnoso · 🥕 zanahoria y verduras · 🌿 ramitas de romero · ⚖️ báscula y gramos · ❄️ congelado · 🥣 plato servido.</p>
+    <p>Recursos de apoyo: líneas finas de 1 px como separadores, una franja de carne en el borde inferior de las piezas, numeración en mono (01, 02, 03…) y recuadros de etiqueta como de ticket.</p>
+  </div>
+</section>
+
+<section id="fotografia">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">07</span>Fotografía</p>
+    <h2>Estilo fotográfico</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <figure class="foto"><img src="assets/img/menu-pollo.webp" alt="Pechuga de pollo cruda en tabla de madera con zanahoria y espinaca"><figcaption><b>El producto, tal cual.</b> Carne cruda en tabla de madera, con verduras y una ramita. Luz suave, de lado.</figcaption></figure>
+      <figure class="foto"><img src="assets/img/adulto.webp" alt="Perro comiendo BARF de un plato negro en una cocina luminosa"><figcaption><b>La mascota comiendo.</b> En casa, a la altura del perro, con luz de ventana.</figcaption></figure>
+      <figure class="foto"><img src="assets/img/gato.webp" alt="Gato sentado junto a un plato de BARF sobre fondo crema"><figcaption><b>Fondos de papel.</b> Tonos crema y piedra que continúan la paleta de la marca.</figcaption></figure>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="si"><h4>Buscamos</h4><ul><li>Carne con buen color, fresca y bien cortada.</li><li>Madera, piedra, lino y cerámica: materiales naturales.</li><li>Mascotas reales de clientes, con permiso.</li></ul></div>
+      <div class="no"><h4>Evitamos</h4><ul><li>Sangre, vísceras expuestas o encuadres que incomoden.</li><li>Fotos pequeñas o con marca de agua de terceros.</li><li>Filtros saturados o fríos y fondos de plástico.</li></ul></div>
+    </div>
+    <div class="nota"><b>Ojo:</b> varias fotos de esta guía son de referencia, hechas para la propuesta. Para la web y las redes conviene una sesión con el producto real y las mascotas de los clientes.</div>
+  </div>
+</section>
+
+<section id="aplicaciones">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">08</span>Aplicaciones</p>
+    <h2>Publicaciones en redes</h2>
+    <p class="lead">La fórmula de la marca es un fondo plano de la paleta, el sello arriba, una ceja en mono, un título en Newsreader con la segunda parte en acento, y una franja de carne abajo.</p>
+    <h3>Videos de muestra</h3>
+    <div class="grid g4">
+      <figure class="foto vertical"><img src="assets/img/01-que-es-barf.webp" alt="Portada del video ¿Qué es BARF?"></figure>
+      <figure class="foto vertical"><img src="assets/img/02-cinco-proteinas.webp" alt="Portada del video Cinco proteínas"></figure>
+      <figure class="foto vertical"><img src="assets/img/03-cuanto-le-doy.webp" alt="Portada del video ¿Cuánto le doy?"></figure>
+      <figure class="foto vertical"><img src="assets/img/04-congelador-al-plato.webp" alt="Portada del video Del congelador al plato"></figure>
+    </div>
+    <h3>Plantilla de post (4:5)</h3>
+    <div class="grid g4">
+      <div class="post claro" style="background:var(--papel);box-shadow:inset 0 -8px 0 var(--carne)"><img class="sello" src="assets/logo/sello.png" alt=""><span class="ceja">01 · ¿Qué es BARF?</span>Comida real, <em>sin rellenos.</em><span class="pie-post">elementalbarf.com</span></div>
+      <div class="post" style="background:var(--vino)"><img class="sello" src="assets/logo/sello.png" alt=""><span class="ceja">02 · Menú</span>Cinco proteínas. <em>Desde $60 el kilo.</em><span class="pie-post">Pide por WhatsApp</span></div>
+      <div class="post" style="background:var(--tinta)"><img class="sello" src="assets/logo/sello.png" alt=""><span class="ceja">04 · Conservación</span>Congela, descongela <em>y sirve.</em><span class="pie-post">Desliza →</span></div>
+      <div class="post" style="background:var(--carne)"><img class="sello negativo" src="assets/logo/sello.png" alt=""><span class="ceja" style="color:var(--papel)">Reseña · 4.9 ★</span>“Su pelo, <em style="color:var(--papel);font-style:italic">hermoso y brillante.</em>”<span class="pie-post">Ana María D.</span></div>
+    </div>
+    <p class="pie">Frases de ejemplo, solo para mostrar la composición. La reseña es real, de Google.</p>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">09</span>Producto</p>
+    <h2>El menú</h2>
+    <p class="lead">Cada proteína se presenta igual: foto en tabla de madera, nombre en Newsreader, precio por kilo en mono y una sola línea que diga para qué sirve.</p>
+    <div class="grid g5" style="margin-top:20px">
+      <div class="prote"><img src="assets/img/menu-pollo.webp" alt="Pollo crudo"><div><span class="precio">$60/kg</span><b>Pollo</b><p>Fácil de digerir. Para el día a día.</p></div></div>
+      <div class="prote"><img src="assets/img/menu-res.webp" alt="Res cruda"><div><span class="precio">$70/kg</span><b>Res</b><p>Rica en hierro y proteína.</p></div></div>
+      <div class="prote"><img src="assets/img/menu-caballo.webp" alt="Caballo crudo"><div><span class="precio">$70/kg</span><b>Caballo</b><p>Baja en grasa, para perros sensibles.</p></div></div>
+      <div class="prote"><img src="assets/img/menu-cerdo.webp" alt="Cerdo crudo"><div><span class="precio">$70/kg</span><b>Cerdo</b><p>Vitaminas del complejo B.</p></div></div>
+      <div class="prote"><img src="assets/img/menu-pescado.webp" alt="Pescado crudo"><div><span class="precio">$70/kg</span><b>Pescado</b><p>Fuente natural de omega 3.</p></div></div>
+    </div>
+    <div class="nota"><b>Falta:</b> foto y precio de la <b>fórmula para gato</b>, y un sistema de etiqueta para el empaque (proteína, peso, fecha de elaboración y forma de conservación) que use esta misma jerarquía.</div>
+  </div>
+</section>
+
+<section id="canales">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">10</span>Canales</p>
+    <h2>Dónde encontrarnos</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <a class="card canal" href="https://elementalbarf.com/" target="_blank" rel="noopener"><span class="ico" style="background:var(--carne)">www</span><span><b>Sitio web</b><small>elementalbarf.com</small></span></a>
+      <a class="card canal" href="https://www.facebook.com/elementalBARF" target="_blank" rel="noopener"><span class="ico" style="background:var(--tinta)">f</span><span><b>Facebook</b><small>/elementalBARF</small></span></a>
+      <div class="card canal"><span class="ico" style="background:var(--vino)">IG</span><span><b>Instagram</b><small class="falta">@ por confirmar</small></span></div>
+      <a class="card canal" href="https://wa.me/529992304253" target="_blank" rel="noopener"><span class="ico" style="background:var(--olivo)">WA</span><span><b>WhatsApp</b><small>999 230 4253 · lun a sáb, 8 a 19 h</small></span></a>
+      <div class="card canal"><span class="ico" style="background:var(--piedra)">📍</span><span><b>Dirección</b><small>C. 26 #254-A, Vista Alegre, Mérida, Yuc.</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pendientes">
+  <div class="wrap">
+    <p class="eyebrow"><span class="num">11</span>Siguientes pasos</p>
+    <h2>Pendientes</h2>
+    <ol class="pendientes">
+      <li><b>Logo original:</b> sello en SVG, AI o PDF vectorial, y el nombre de la fuente de sus letras.</li>
+      <li><b>Instagram</b> de la marca (usuario exacto) y correo de contacto.</li>
+      <li><b>Fotos reales</b> del producto, del empaque y de mascotas de clientes, en alta resolución.</li>
+      <li><b>Fórmula para gato:</b> precio y foto.</li>
+      <li><b>Validar con el negocio</b> el propósito, los valores y el tono de voz (todo lo marcado como <span class="tag">propuesta</span>).</li>
+      <li><b>Quién formuló la dieta</b> (médico veterinario y cédula), para respaldar lo que la marca afirma.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="assets/logo/sello.png" alt="">
+  <div class="acento">Fuertes, sanos y felices.</div>
+  <p>Elemental BARF · Manual de identidad · versión 0.1 · documento de trabajo</p>
+</footer>
+
+<div class="copiado" id="copiado" role="status" aria-live="polite"></div>
+
+<script>
+const PAPEL="#F2EADE", TINTA="#1D1A17";
+const colores = {
+  principal: [
+    ["Carne","#7C140A",PAPEL],["Vino","#60132A",PAPEL],["Olivo","#45472E",PAPEL],["Coral","#C9302D",PAPEL],["Salmón","#F0B9A8",TINTA]
+  ],
+  neutros: [
+    ["Papel","#F2EADE",TINTA],["Papel profundo","#E3D5C4",TINTA],["Blanco","#FBF8F3",TINTA],["Tinta","#1D1A17",PAPEL],["Piedra","#6B655E",PAPEL]
+  ]
+};
+function lum(h){return [1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)}
+function cr(a,b){const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)}
+function rgb(h){const n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255].join(", ")}
+document.querySelectorAll("[data-grupo]").forEach(el=>{
+  colores[el.dataset.grupo].forEach(([nombre,hex,texto])=>{
+    const d=document.createElement("button");
+    d.className="muestra"; d.type="button"; d.title="Copiar "+hex;
+    d.style.font="inherit"; d.style.textAlign="left"; d.style.padding="0";
+    d.innerHTML = `<div class="c" style="background:${hex};color:${texto}">Aa</div>
+      <div class="d"><b>${nombre}</b><code>${hex}</code><br><code>RGB ${rgb(hex)}</code><br><code>Papel ${cr(hex,PAPEL)} · Tinta ${cr(hex,TINTA)}</code></div>`;
+    d.addEventListener("click",()=>{
+      navigator.clipboard?.writeText(hex);
+      const t=document.getElementById("copiado"); t.textContent=hex+" copiado"; t.classList.add("ver");
+      clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("ver"),1400);
+    });
+    el.appendChild(d);
+  });
+});
+</script>
+</body>
+</html>

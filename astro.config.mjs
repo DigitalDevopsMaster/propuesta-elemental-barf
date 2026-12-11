@@ -2,10 +2,10 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// Propuesta: se publica en GitHub Pages bajo /propuesta-elemental-barf.
+// Propuesta, maqueta e identidad: se publican en GitHub Pages bajo /elemental-barf.
 // Sitio final: SITIO=https://elementalbarf.com BASE=/ INDEXAR=1 npm run build
 const SITIO = process.env.SITIO ?? "https://digitaldevopsmaster.github.io";
-const BASE = process.env.BASE ?? "/propuesta-elemental-barf";
+const BASE = process.env.BASE ?? "/elemental-barf";
 
 export default defineConfig({
   site: SITIO,

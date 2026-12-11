@@ -1,12 +1,13 @@
-# Propuesta digital · Elemental BARF
+# Elemental BARF
 
-Propuesta comercial, maqueta de tienda con suscripción y videos de muestra para Elemental BARF (alimento BARF, Mérida, Yucatán; elementalbarf.com).
+Propuesta comercial, maqueta de tienda con suscripción, manual de identidad de marca y videos de muestra para Elemental BARF (alimento BARF, Mérida, Yucatán; elementalbarf.com).
 
 | Ruta | Qué es |
 |---|---|
 | `/` | Propuesta: lo que tienen a favor, diagnóstico del sitio, idea central (recompra), planes y precios, redes con video IA, fases. |
 | `/maqueta/` | Sitio con tienda: menú por kilo, calculadora que arma el pedido, zonas, carrito que envía el pedido por WhatsApp. |
 | `/maqueta/cuenta/` | Cuenta del cliente (Plan 3): mascotas, suscripción, próxima entrega, aviso por WhatsApp. |
+| `/identidad/` | Manual de identidad de marca: esencia, tono, logotipo, color, tipografía, gráfica, fotografía, redes, menú y canales. HTML estático en `public/identidad/`. |
 
 En la maqueta, la banda negra superior cambia de **plan** (1 Ajustes · 2 Tienda · 3 Suscripción); también con `?plan=1|2|3`.
 
@@ -21,7 +22,7 @@ En la maqueta, la banda negra superior cambia de **plan** (1 Ajustes · 2 Tienda
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/propuesta-elemental-barf/
+npm run dev      # http://localhost:4321/elemental-barf/
 npm run build
 npm run check
 ```
